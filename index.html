@@ -1,0 +1,228 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=referrer content=no-referrer><title>Zorro Ranch Atlas · Knowledge graph</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f1a;color:#edf2ff;font:16px system-ui,sans-serif;--line:#253044;--muted:#a3b3cd;color-scheme:dark}#app{container-type:inline-size;margin:auto}header,nav,.tools,.line,footer{display:flex;align-items:center;gap:10px}header{padding:14px 20px;border-bottom:1px solid var(--line);background:#101826}header svg{width:32px}b{font-size:18px;letter-spacing:-.5px}button,input,select,a{background:none;color:inherit;border:none;font:14px system-ui;text-decoration:none;cursor:pointer;border-radius:8px;padding:10px 12px}button:hover,a:hover,.active{background:#213450;color:#a7cbff}input,select,.tools button,footer div,.link{background:#151f31;border:1px solid #2a3950}input{margin-left:auto;width:30%;cursor:text}main{display:grid;grid-template-columns:185px minmax(0,1fr) 310px;height:calc(100dvh - 70px);min-height:560px}nav,aside{background:#0f1725;padding:22px 14px;overflow:auto}nav{flex-direction:column;align-items:stretch;border-right:1px solid var(--line);gap:5px}nav button{text-align:left}nav span{display:inline-block;width:25px;font-size:18px}small{display:block;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;font-weight:650;color:var(--muted);margin:14px 10px}nav a{margin-top:auto}aside{border-left:1px solid var(--line);padding:22px}article{position:relative;overflow:hidden;background:radial-gradient(ellipse,#14233b 0%,transparent 72%),radial-gradient(#253147 0.7px,transparent 1px) 0 0/22px 22px}.tools,footer{position:absolute;left:16px;right:16px;justify-content:space-between;z-index:2}.tools{top:16px}footer{bottom:14px;font-size:13px;color:var(--muted)}#view{position:absolute;inset:68px 0 65px;overflow:auto}#net{height:100%;width:100%;display:block;cursor:grab;touch-action:none}g[role]{cursor:pointer}g[role]:hover circle,g[role]:focus circle{stroke:white;stroke-width:3}text{stroke:#0c1524;stroke-width:4;paint-order:stroke;fill:#e1ebff;text-anchor:middle;pointer-events:none}i{display:inline-block;background:var(--c);border-radius:50%;width:9px;height:9px;margin-right:9px;box-shadow:0 0 9px color-mix(in srgb,var(--c) 45%,transparent)}h2{font-size:24px;line-height:1.15;margin:16px 0 10px}p{line-height:1.6;color:#cad5e8}aside small{margin:10px 0}hr{border:0;border-top:1px solid var(--line);margin:22px 0}em{font-style:normal;font-size:13px;color:var(--muted)}.link{display:block;text-align:center;margin:9px 0;width:100%}a.link{background:#285bb5;border-color:#3973d6}.entry{width:100%;display:block;text-align:left;border-bottom:1px solid var(--line);padding:12px 5px;border-radius:0}.entry em{display:block;margin:4px 0 0 18px}section{max-width:660px;margin:auto;padding:10px 24px}.line{justify-content:space-between}#legend button{width:100%;color:#cedaed}#legend button.off{opacity:.45;text-decoration:line-through}
+@container(max-width:1090px){main{grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto 1fr}nav{grid-column:1/-1;flex-direction:row;padding:6px;overflow:auto;white-space:nowrap}nav small,#legend{display:none}nav a{margin:auto 0 auto auto}nav span{width:20px}}
+@container(max-width:740px){main{display:block;height:auto}header{flex-wrap:wrap;padding:10px 14px}header select{margin-left:auto}input{order:4;width:100%}article{height:65dvh;min-height:465px}aside{border-top:1px solid var(--line)}footer{font-size:12px}.tools,footer{left:10px;right:10px}nav span{display:none}nav button{padding:10px}b{font-size:16px}.tools button{padding:8px}footer button{padding:9px}#view{inset:57px 0 60px}}
+
+#close,#grip,#hint,#details{display:none}
+button,select,a{touch-action:manipulation}
+#net{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#net.hold{cursor:grabbing}#net .held circle{stroke:#fff;stroke-width:4}
+@container(max-width:740px){
+main{min-height:0}article{height:calc(100dvh - 155px);min-height:355px}
+button,select,nav a{min-height:44px;min-width:44px}input,select{font-size:16px}
+aside{display:none;position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,740px);max-height:56dvh;border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 38px #0006;overscroll-behavior:contain}
+aside.open{display:block}aside .line{position:sticky;top:0;background:#0f1725;padding-top:12px;touch-action:none}
+#grip{display:block;position:absolute;top:7px;left:calc(50% - 24px);width:48px;height:5px;border-radius:5px;background:#647997}
+#close{display:block;font-size:24px}aside hr{margin:8px 0}aside h2{margin-top:8px}
+#hint{display:block;position:absolute;bottom:69px;left:0;right:0;text-align:center;color:#afc1dd;font-size:12px;pointer-events:none}
+#view{inset:63px 0 91px}footer{bottom:max(10px,env(safe-area-inset-bottom))}footer span{display:none}
+#details{display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;background:#1c304a}footer div{display:flex}
+}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}.gallery button,.preview{background:#18243a;padding:8px;text-align:left;display:block;width:100%}.gallery img,.preview img{display:block;object-fit:contain;width:100%;height:145px;background:#090f19;border-radius:6px;margin-bottom:8px}.gallery h3{grid-column:1/-1}dialog{max-width:96vw;max-height:94dvh;background:#101928;color:white;border:1px solid var(--line);border-radius:14px}dialog img{display:block;max-height:64dvh;max-width:87vw;object-fit:contain;margin:auto}dialog form{text-align:right}dialog p{max-width:680px}dialog::backdrop{background:#000b}
+@container(max-width:740px){nav{padding:3px;gap:0}nav button{padding:6px;font-size:13px}nav a{display:none}.tools button{font-size:13px}#hint{font-size:11px}}
+
+.route{display:flex;gap:8px;align-items:center}
+.route button,dialog button,aside .line button{min-height:44px;font-weight:600;background:#20314b;padding:10px 15px}
+.route .home,dialog .home,aside .line .home{background:#214976;color:#eff7ff}
+.route button:hover,aside .line button:hover,dialog button:hover{background:#346498}
+.route button:disabled{opacity:.48;cursor:default}
+header{position:sticky;top:0;z-index:6}header input{width:clamp(145px,23vw,370px)}
+#close{display:block;font-size:14px}aside .line{position:sticky;top:0;background:#0f1725;z-index:1;padding:10px 0;gap:5px;flex-wrap:wrap}
+aside .line button{padding:7px 10px;font-size:13px}aside{padding-top:0}
+dialog form{display:flex;justify-content:space-between;position:sticky;top:0;background:#101928;gap:12px;padding:6px 0}
+nav button,.entry,.link{min-height:44px}
+#guide{font-size:13px;color:#b5c7e3}
+@container(max-width:880px){header{gap:6px;padding:8px 10px;flex-wrap:wrap}header svg{width:25px}header b{font-size:16px}header input{width:auto;min-width:0;flex:1;order:4;margin:0}header select{font-size:14px;padding:8px;margin-left:auto}.route{order:3;width:100%;gap:6px}.route button{flex:1;padding:8px}.route+input{flex-basis:100%}.route .home{flex:2}main{height:calc(100dvh - 172px)}}
+@container(max-width:740px){header input{flex:1 1 100%;padding:8px 12px}main{height:auto}article{height:calc(100dvh - 207px);min-height:335px}aside .line{padding:13px 0 8px}aside .line button{flex:1}nav{justify-content:space-evenly}nav button{padding:4px 5px;font-size:13px}#guide{display:none}}
+@container(max-height:400px){header{position:static}}
+@media(max-height:500px){header{position:static}}
+</style>
+<dialog></dialog><div id=app><header><svg viewBox="0 0 36 36" fill="#78afff"><path d="M6 7L17 19 28 5M17 19L30 28 6 30Z" stroke="#78afff" fill="none" stroke-width="1.6"/><circle cx="6" cy="7" r="4"/><circle cx="28" cy="5" r="4"/><circle cx="17" cy="19" r="6" fill="#ff756f"/><circle cx="30" cy="28" r="4"/><circle cx="6" cy="30" r="4"/></svg><b>Zorro Ranch Atlas</b><div class=route><button id=back onclick="previous()">Back</button><button class=home onclick="home()">Exit to main atlas</button></div><input type=search placeholder="Search topics, names or pages" aria-label="Search nodes"><select aria-label="Platform layout"><option>Auto</option><option>Mobile</option><option>Tablet</option><option>Desktop</option></select></header>
+<main><nav><small>Workspace</small><div id=menu style="display:contents"></div><div id=legend></div><a id=pdf target=_blank rel=noreferrer>Full report (PDF)</a></nav><article><div class=tools></div><div id=view></div><div id=hint></div><footer></footer></article><aside></aside></main></div><script>
+const url='https://www.nmlegis.gov/Committee/HISC/HR1_Final%20Report_COMPLETE_v5.1.pdf', $=q=>document.querySelector(q);
+$('#pdf').href=url;
+const data=`Zorro Ranch|6|Report overview|The New Mexico Survivors Truth Commission examined Jeffrey Epstein’s activities at Zorro Ranch in Stanley, New Mexico. Its final report concludes that Epstein trafficked and sexually abused women and girls there over decades.|1 2 3 4 5 6
+The inquiry|12|Chapter guide|Who investigated the ranch, and what could they establish? Start with the House mandate, then review the evidence available to the commission and the limits of its inquiry.|7 8 9 10
+Ranch operations|58|Chapter guide|Explore the property, its staff and visitors. These sections describe how the compound operated. Presence on a guest list alone establishes no misconduct.|11 12 13 14
+Survivor accounts|102|Chapter guide|This section examines recruitment, grooming, trafficking and abuse. The report uses pseudonyms for survivors who have not publicly identified themselves. The source contains detailed descriptions of sexual violence.|15 16 17
+Law enforcement|137|Chapter guide|The commission traces missed opportunities across state and federal agencies. Follow the 2019 exchanges to compare a participant’s recollection with the written record.|18 19 20 21
+Medicine & science|264|Chapter guide|This chapter examines concerns about medical and scientific activities. When reading it, distinguish proposals and personal accounts from evidence that a particular procedure took place.|22 23 24
+Money & influence|292|Chapter guide|The financial chapter examines possible crimes and irregularities. The summary connects Epstein’s resources to his influence over staff and his public reputation.|25 26 27 28
+House mandate|13|Legislative record|On February 16, 2026, the New Mexico House approved HR 1 by a 62–0 vote. The resolution established the commission.|8 24
+Evidence sources|4|Method|The commission used interviews, court records, subpoenaed materials and federal releases. It warns that allegations in the report do not establish liability.|9 15 14
+Inquiry limits|30|Commission account|The commission says it worked without cooperation from the state Justice Department after negotiations over an agreement failed. It also describes unanswered subpoenas on page 8.|18 24
+Report timeline|32|Chapter guide|The report’s chronology begins here. Use it to place the ranch’s history alongside the sequence of investigations.|11 18 19
+Land & leases|45|Chapter guide|This section traces land purchases and lease arrangements in southern Santa Fe County. Page 9 proposes stronger oversight of public lands.|12 24
+Buildings|52|Chapter guide|The property improvements section provides physical context for the operations described from page 58 onward.|13
+Personnel|62|Chapter guide|Read the staffing section alongside the commission’s discussion of loans, bonuses and property transfers. Employment alone does not demonstrate knowledge of abuse.|25 17
+Guests|80|Chapter guide|This section discusses visitors to New Mexico. Check whether each reference concerns an invitation, a trip, or a witness account before drawing conclusions.|16 26
+Recruitment|7|Commission finding|The commission describes promises of professional introductions and threats of lost opportunities as ways Epstein and others exerted pressure.|17 25
+Flight records|6|Commission finding|The commission draws on flight logs, interviews and survivors’ accounts to conclude that Epstein and Ghislaine Maxwell regularly brought women and girls to the ranch. A log alone cannot establish what happened after arrival.|14 8
+Witness assumptions|7|Commission analysis|Some witnesses assumed the people they saw were adults. The commission explains how assumptions about age led witnesses to overlook possible trafficking of adults as well as minors.|13 15
+2019 handoff|176|Attributed account|Former state attorney general Hector Balderas said federal prosecutor Maurene Comey asked his office to defer to New York prosecutors around July 2019. He agreed. This is his account of the call.|19 20
+Warrant offer|180|Correspondence|On October 11, 2019, federal prosecutors in New Mexico offered to help with a warrant application. The commission says the New York reply addressed interview questions and left that offer unanswered. The exchange does not establish motive.|20 21
+Agency coordination|8|Commission analysis|The commission faults state prosecutors for deferring to federal authorities and criticizes the Southern District of New York for gaps in investigation and information sharing.|21 24
+Evidence sharing|9|Policy proposal|The commission recommends clear rules for exchanging information and preserving evidence when one jurisdiction hands responsibility to another.|24
+Reproductive rights|10|Policy proposal|The commission recommends treating reproductive exploitation as a trafficking offense. A proposal to change the law does not prove a specific act occurred at the ranch.|23 24
+Embryo selection|10|Policy proposal|The commission proposes restrictions on marketing embryo selection for intelligence and other nonmedical traits. This recommendation alone establishes no clinical activity.|24
+Recommendations|323|Chapter guide|The closing chapter sets out proposed reforms. The summary lists 18 recommendations, including extending the inquiry. Representative Hall dissented on extension and on longer civil filing periods. See the attachment on page 329.|29 27 21
+Staff payments|7|Commission finding|The report describes large bonuses, loans and occasional debt forgiveness. The commission interprets these benefits as a source of influence. A payment alone does not establish complicity.|13 28
+Political donations|7|Commission analysis|The commission says campaign contributions and hospitality created the appearance of conflicts of interest. This is distinct from a finding of bribery.|14 28
+Bank oversight|10|Policy proposal|The commission proposes greater transparency around company ownership and closer review of bank decisions involving trafficking warnings.|24 28
+Wealth & networks|42|Chapter guide|The background chapter examines Epstein’s wealth and connections. Compare it with the summary’s account of institutional donations after his 2008 conviction.|26 25
+Attachment 1|329|Supplement|The summary directs readers here for context on disagreement over extending the commission’s work.|7`.split('\n').map(x=>x.split('|'));
+const edges=[[0, 30, "cites"], [0, 1, "includes"], [0, 2, "includes"], [0, 3, "includes"], [0, 4, "includes"], [0, 5, "includes"], [0, 6, "includes"], [1, 30, "cites"], [1, 7, "includes"], [1, 8, "includes"], [1, 9, "includes"], [1, 10, "includes"], [2, 30, "cites"], [2, 11, "includes"], [2, 12, "includes"], [2, 13, "includes"], [2, 14, "includes"], [3, 30, "cites"], [3, 15, "includes"], [3, 16, "includes"], [3, 17, "includes"], [4, 30, "cites"], [4, 18, "includes"], [4, 19, "includes"], [4, 20, "includes"], [4, 21, "includes"], [5, 30, "cites"], [5, 22, "includes"], [5, 23, "includes"], [5, 24, "includes"], [6, 30, "cites"], [6, 25, "includes"], [6, 26, "includes"], [6, 27, "includes"], [6, 28, "includes"], [7, 30, "cites"], [7, 8, "related_reading"], [7, 24, "related_reading"], [7, 29, "related_reading"], [8, 30, "cites"], [8, 9, "related_reading"], [8, 15, "related_reading"], [8, 14, "related_reading"], [8, 16, "related_reading"], [9, 30, "cites"], [9, 18, "related_reading"], [9, 24, "related_reading"], [10, 30, "cites"], [10, 11, "related_reading"], [10, 18, "related_reading"], [10, 19, "related_reading"], [11, 30, "cites"], [11, 12, "related_reading"], [11, 24, "related_reading"], [12, 30, "cites"], [12, 13, "related_reading"], [13, 30, "cites"], [13, 25, "related_reading"], [13, 17, "related_reading"], [14, 30, "cites"], [14, 16, "related_reading"], [14, 26, "related_reading"], [15, 30, "cites"], [15, 17, "related_reading"], [15, 25, "related_reading"], [16, 30, "cites"], [17, 30, "cites"], [18, 30, "cites"], [18, 19, "related_reading"], [18, 20, "related_reading"], [19, 30, "cites"], [19, 20, "related_reading"], [19, 21, "related_reading"], [20, 30, "cites"], [20, 21, "related_reading"], [20, 24, "related_reading"], [21, 30, "cites"], [21, 24, "related_reading"], [22, 30, "cites"], [22, 23, "related_reading"], [22, 24, "related_reading"], [23, 30, "cites"], [23, 24, "related_reading"], [24, 30, "cites"], [24, 29, "related_reading"], [24, 27, "related_reading"], [25, 30, "cites"], [25, 28, "related_reading"], [26, 30, "cites"], [26, 28, "related_reading"], [27, 30, "cites"], [27, 28, "related_reading"], [28, 30, "cites"], [29, 30, "cites"], [31, 18, "reviews"], [31, 19, "reviews"], [32, 5, "reviews"], [33, 25, "reviews"], [34, 24, "reviews"], [35, 28, "references"], [36, 18, "references"], [37, 19, "references"], [38, 7, "references"], [39, 8, "references"], [40, 24, "references"]],keys=["N00", "N01", "N02", "N03", "N04", "N05", "N06", "N07", "N08", "N09", "N10", "N11", "N12", "N13", "N14", "N15", "N16", "N17", "N18", "N19", "N20", "N21", "N22", "N23", "N24", "N25", "N26", "N27", "N28", "N29", "S1", "Q1", "Q2", "Q3", "Q4", "T28", "T18", "T19", "T07", "T08", "T24"];data.push(...[["Commission report", "3", "Primary source", "New Mexico Survivors Truth Commission, December 2026. Open the contents on page 3 or follow a citation below.", ""], ["2019 deferral", 176, "Open question", "Compare Balderas\u2019s account with the October correspondence. What evidence independently establishes the scope and duration of the deferral?", ""], ["Clinical evidence", 264, "Open question", "Check medical and scientific material against each proposal on page 10. Distinguish discussions, proposals and documented acts.", ""], ["Payment motives", 7, "Open question", "Compare payment evidence with the financial chapter. Which motives are inferred?", ""], ["Dissent", 323, "Open question", "Check recommendations against the attachment and record dissent.", ""], ["2008 conviction context", 43, "Timeline event", "2008 conviction context \u2014 Wealth & networks", ""], ["July 2019 (approximate)", 176, "Timeline event", "July 2019 (approximate) \u2014 2019 handoff", ""], ["11 October 2019", 180, "Timeline event", "11 October 2019 \u2014 Warrant offer", ""], ["16 February 2026", 13, "Timeline event", "16 February 2026 \u2014 House mandate", ""], ["April 2026 review begins", 4, "Timeline event", "April 2026 review begins \u2014 Evidence sources", ""], ["December 2026 report", 323, "Timeline event", "December 2026 report \u2014 Recommendations", ""]]);
+function neighbors(i){return edges.filter(([a,b])=>a===i||b===i).map(([a,b,t])=>[a===i?b:a,({contains:['Contains','Image collection'],printed:['Printed in','Report image'],related_reading:['Related reading','Related reading'],includes:['Includes','Part of'],cites:['Cites','Cited by'],reviews:['Reviews','Review question'],references:['References','Timeline entry']})[t][a===i?0:1]])}
+const pos=[[440,340],[244,185],[204,389],[355,548],[657,193],[706,393],[547,539],[123,112],[285,90],[103,218],[373,160],[71,348],[143,473],[279,434],[323,312],[228,581],[415,457],[375,641],[562,108],[771,127],[560,240],[794,246],[584,355],[796,334],[768,481],[609,452],[691,581],[501,631],[482,501],[812,553],[444,259],[664,66],[798,411],[583,600],[796,624],[417,566],[469,53],[791,53],[110,36],[287,27],[686,667]]
+const high='Carol M. Highsmith · Library of Congress · LC-DIG-highsm-',coll='John Collier Jr. · Office of War Information · Library of Congress · LC-USW3-'
+const photos=[
+[1,13,7,'State Capitol','Santa Fe, 2020 · '+high+'66046'],
+[8,57,12,'Ranch aerial view','United States v. Maxwell · 1:20-cr-00330 (S.D.N.Y. 2020)'],
+[12,138,4,'Campos courthouse','Santa Fe, 2018 · '+high+'54599'],
+[13,158,4,'Firearms photograph','U.S. Department of Justice · Redaction as printed.'],
+[14,165,4,'Interstate 25','Near Los Cerrillos, 2021 · '+high+'66174'],
+[15,173,4,'Justice Department','Robert F. Kennedy Building, Washington, D.C., 2025 · '+high+'73375'],
+[16,177,4,'U.S. Courthouse','Albuquerque, 2013 · '+high+'24699'],
+[17,191,4,'Sandia Mountains','Near Bernalillo, 2021 · '+high+'66237'],
+[20,213,4,'Santa Fe vicinity','February 1943 · '+coll+'019231-C'],
+[21,224,4,'Capitol in 1943','Santa Fe, February 1943 · '+coll+'019234-C'],
+[22,243,4,'Newspaper clipping','Luis Sánchez Saturno / The New Mexican · Prince Andrew and Governor Bill Richardson. The clipping has no direct URL. Notes 973–974 cite an Associated Press article for the surrounding text.'],
+[24,272,5,'North of Santa Fe','Toward Española, 2021 · '+high+'66177'],
+[2,47,11,'Parcel map','First figure on page 47'],[3,47,11,'Aerial map','Second figure on page 47'],[4,49,11,'Regional location','New Mexico'],[5,50,11,'Regional detail','Santa Fe and Albuquerque'],[6,51,11,'Ranch location','Surrounding land'],[7,55,12,'Compound map','Property improvements'],[9,61,2,'Air access','Ranch operations'],[18,207,4,'Lease diagram','Land lease discussion']]
+data.push(['Photos',13,'Report images','12 photographs and 8 maps. Open an image to read its credit and linked report section. The report discusses sexual abuse. A survivor portrait printed in it is not reproduced here. Landscape images illustrate sections and do not establish where events occurred.','']);keys.push('photos');pos.push([93,485]);edges.push([0,41,'includes']);pos[41]=[67,526]
+photos.forEach(([n,p,t,title,credit],j)=>{
+let i=42+j;keys.push('image-'+n);data.push([title,p,j<12?'Photograph':'Map',credit,'']);edges.push([41,i,'contains'],[i,t,'printed'],[i,30,'cites'])
+pos.push([[88,58],[305,38],[755,52],[87,150],[327,130],[521,160],[780,140],[130,242],[348,236],[553,250],[782,262],[254,322],[472,342],[740,333],[96,446],[313,444],[529,437],[740,489],[206,614],[663,611]][j])})
+function picture(i){return '<img loading="lazy" src="photos/'+photos[i-42][0]+'.webp" alt="'+data[i][0]+'">'}
+function enlarge(i){let d=$('dialog');d.innerHTML='<form method=dialog><button>Back to photo</button><button type=button class=home onclick="home()">Exit to main atlas</button></form>'+picture(i)+'<p>'+data[i][3]+'</p><a class=link rel=noreferrer target=_blank href="'+url+'#page='+data[i][1]+'">See report page '+data[i][1]+'</a>';d.showModal()}
+const types=['Topic','Report','Question','Event','Photo'],colors=['#ff716c','#65b0ff','#ffbf62','#50dbc3','#d4a0ff'],kind=i=>i<30?0:i===30?1:i<35?2:i<41?3:4,col=i=>colors[kind(i)],dot=i=>'<i style="--c:'+col(i)+'"></i>',hash=i=>i>=30?keys[i]:data[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-'),find=()=>Math.max(0,data.findIndex((_,i)=>hash(i)===location.hash.slice(1))),view=$('#view'),q=$('input'),panel=$('aside'),all=data.map((_,i)=>i),hidden=new Set()
+let id=find(),mode=id>=41?4:0,local=false,scale=1,x=0,y=0,labels=false
+const entry=(i,t)=>'<button class=entry onclick="pick('+i+')">'+dot(i)+data[i][0]+'<em>'+t+' · p. '+data[i][1]+'</em></button>'
+const trail=[],initial=pos.map(p=>p.slice())
+let searchStart=null
+function snapshot(){return {id,mode,local,labels,scale,x,y,hidden:[...hidden],query:q.value,scroll:view.scrollTop,side:panel.scrollTop,open:panel.classList.contains('open'),page:window.scrollY}}
+function remember(){trail.push(snapshot());if(trail.length>80)trail.shift();searchStart=null}
+function restore(a){
+ activeCancel?.();stopSpring();dismiss();q.blur()
+ id=a.id;mode=a.mode;local=a.local;labels=a.labels;scale=a.scale;x=a.x;y=a.y
+ hidden.clear();a.hidden.forEach(n=>hidden.add(n));q.value=a.query
+ history.replaceState(null,'',location.pathname+location.search+(id?'#'+hash(id):''))
+ render();if(a.open)detailsOn();view.scrollTop=a.scroll;panel.scrollTop=a.side;window.scrollTo(0,a.page)
+}
+function previous(){
+ if($('dialog').open){$('dialog').close();return}
+ if(q.value&&searchStart){let a=searchStart;searchStart=null;restore(a);return}
+ if(trail.length){let a=trail.pop();restore(a);return}
+ home()
+}
+function home(){
+ if($('dialog').open)$('dialog').close()
+ trail.length=0;searchStart=null;initial.forEach((p,i)=>pos[i]=p.slice())
+ restore({id:0,mode:0,local:false,labels:false,scale:1,x:0,y:0,hidden:[],query:'',scroll:0,side:0,open:false,page:0})
+}
+function closePanel(){if($('#app').clientWidth<=740)dismiss();else if(mode===4&&id>=42){id=41;history.replaceState(null,'','#photos');render()}else home()}
+function pick(i){if(searchStart)trail.push(searchStart);remember();dismiss();id=i;history.replaceState(null,'','#'+hash(i));hidden.clear();if(mode!==0||i>=41){local=false;scale=1;x=y=0}mode=i>=41?4:0;q.value='';q.blur();render();if(i!==41)detailsOn()}
+function detailsOn(){if($('#app').clientWidth<=740)panel.classList.add('open')}
+function dismiss(){panel.classList.remove('open')}
+document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target)&&!e.target.closest('dialog,.route'))dismiss()},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog').open){e.preventDefault();if(panel.classList.contains('open'))dismiss();else previous()}})
+function change(m){if(m===0)return home();if(m===4)return pick(41);remember();dismiss();if(m===5){x=y=0;scale=1}mode=m;q.value='';render()}
+function toggle(k){remember();hidden.has(k)?hidden.delete(k):hidden.add(k);if(hidden.size===5)hidden.clear();local=false;mode=0;q.value='';if(id>=41)id=0;render()}
+function render(){stopSpring();$('#back').disabled=!trail.length&&!id&&!mode&&!q.value&&!local&&!hidden.size&&!labels&&scale===1;$('#hint').textContent=''
+let list=neighbors(id),[name,page,type,body]=data[id]
+$('#menu').innerHTML=['Atlas','Photos','Topics','Timeline','Questions'].map((t,k)=>'<button class="'+(!q.value&&mode===[0,4,1,2,3][k]?'active':'')+'" onclick="change('+[0,4,1,2,3][k]+')"><span>'+['◈','▧','☷','◷','◇'][k]+'</span>'+t+'</button>').join('')
+$('#legend').innerHTML='<small>Node types</small>'+types.map((t,k)=>'<button class="'+(hidden.has(k)?'off':'')+'" onclick="toggle('+k+')">'+dot([0,30,31,35,41][k])+t+'s</button>').join('')
+panel.innerHTML='<div class=line><div id=grip></div><button onclick="previous()">Back</button><button id=close onclick="closePanel()">Close</button><button class=home onclick="home()">Exit to atlas</button></div><hr><em>'+dot(id)+type+'</em><h2>'+name+'</h2><p>'+body+'</p><a class=link target=_blank rel=noreferrer href="'+url+'#page='+page+'">Read report · p. '+page+'</a><button class=link id=copy>Copy node link</button><hr><small>Connections · '+list.length+'</small>'+list.map(([i,t])=>entry(i,t)).join('')+'<p><em>Links describe related readings. They imply no personal association or wrongdoing. This independent guide covers selected passages about trafficking and sexual abuse.</em></p>'
+if(id>=42)$('aside h2').insertAdjacentHTML('afterend','<button class=preview onclick="enlarge('+id+')">'+picture(id)+'Enlarge image</button>')
+panel.insertAdjacentHTML('beforeend','<a class=link target=_blank rel=noreferrer href="'+url+'">Full report (PDF)</a>')
+let handle=$('aside .line'),startY;handle.onpointerdown=e=>{if(e.target.closest('button'))return;handle.setPointerCapture(e.pointerId);startY=e.clientY};handle.onpointerup=e=>{if(e.clientY-startY>42)dismiss()};panel.scrollTop=0;$('#copy').onclick=async function(){let u=location.href.split('#')[0]+'#'+hash(id);try{await navigator.clipboard.writeText(u);this.textContent='Copied'}catch{prompt('Node link',u)}}
+let bar=$('.tools'),foot=$('footer')
+if(mode===4&&!q.value){
+bar.innerHTML='<button onclick="change(5)">Image graph</button><button onclick="home()">Exit to atlas</button>';foot.innerHTML='12 photographs · 8 maps · Commission report only'
+let top=view.scrollTop
+view.innerHTML='<section><p>'+data[41][3]+'</p><div class=gallery>'+photos.map(([n,p,t,title],j)=>(j===12?'<h3>Maps and aerial figures</h3>':'')+'<button onclick="pick('+(42+j)+')">'+picture(42+j)+title+'<br><em>p. '+p+' · '+data[t][0]+'</em></button>').join('')+'</div></section>';view.scrollTop=id===41?0:top;return}
+if((mode&&mode!==5)||q.value){let ids=q.value?all.filter(i=>(keys[i]+' '+data[i].slice(0,4).join(' ')).toLowerCase().includes(q.value.toLowerCase().trim())):mode===1?all.slice().sort((a,b)=>data[a][1]-data[b][1]):mode===2?all.slice(35,41):all.slice(31,35)
+bar.innerHTML='<b>'+ids.length+' results</b><button onclick="home()">Exit to atlas</button>';foot.innerHTML='Search covers the atlas entries';view.innerHTML='<section>'+ids.map(i=>entry(i,data[i][2])).join('')+(ids.length?'':'Try a different term or page number.')+'</section>';view.scrollTop=0;return}
+let imageGraph=mode===5;let near=new Set(list.map(r=>r[0])),ids=imageGraph?[41,...all.slice(42),...new Set(photos.map(p=>p[2]))]:all.filter(i=>i<=41&&!hidden.has(kind(i))&&(!local||i===id||near.has(i))),es=edges.filter(([a,b])=>ids.includes(a)&&ids.includes(b)&&(imageGraph||!local||a===id||b===id))
+bar.innerHTML='<button onclick="remember();local=!local;hidden.clear();fit()">'+(local?'Show full graph':'Focus on node')+'</button><button onclick="remember();labels=!labels;render()">'+(labels?'Key labels':'All labels')+'</button>'
+$('#hint').textContent='Tap a dot to read · Pinch to zoom · Hold to move'
+foot.innerHTML='<button id=details onclick="detailsOn()">'+dot(id)+data[id][0]+'</button><span>'+ids.length+' nodes · '+es.length+' edges</span><div><button aria-label="Zoom out" onclick="zoom(.8)">−</button><button onclick="fit()">Center</button><button aria-label="Zoom in" onclick="zoom(1.25)">+</button></div>'
+if(imageGraph)bar.innerHTML='<button onclick="change(4)">Gallery</button><button onclick="home()">Exit to atlas</button>'
+let lines=es.map(([a,b,t])=>{let hit=a===id||b===id;return '<line data-a="'+a+'" data-b="'+b+'" x1="'+pos[a][0]+'" y1="'+pos[a][1]+'" x2="'+pos[b][0]+'" y2="'+pos[b][1]+'" stroke="'+(hit?col(id):'#859ac4')+'" stroke-width="'+(hit?2:1.3)+'" opacity="'+(hit?.78:t==='cites'?.18:.39)+'"><title>'+t+'</title></line>'}).join('')
+let nodes=ids.sort((a,b)=>(a===id)-(b===id)).map(i=>{let r=i===id?18:i<7||i===30?14:9,show=labels||(near.has(i)&&id!==30)||i===id||i<7||i===30||i===41||(imageGraph&&i>=42)||scale>1.55;return '<g role="button" aria-label="'+data[i][0]+'" tabindex="0" data-n="'+i+'" transform="translate('+pos[i].join(' ')+')"><title>'+data[i][0]+'</title><circle r="'+(r+9)+'" fill="'+col(i)+'" opacity=".13"/><circle r="'+r+'" fill="'+col(i)+'" stroke="'+(i===id?'white':col(i))+'" stroke-width="2"/>'+(show?'<text font-size="'+(i===id?20:16)+'" y="'+(r+21)+'">'+data[i][0]+'</text>':'')+'</g>'}).join('')
+view.innerHTML='<svg id=net viewBox="-30 -10 940 740"><g id=scene>'+lines+nodes+'</g></svg>';bind();transform();settle()
+}
+function transform(){if($('#scene'))$('#scene').setAttribute('transform','translate('+(x+440*(1-scale))+' '+(y+360*(1-scale))+') scale('+scale+')')}
+let frame=0,activeCancel=null
+const clamp=(v,l,h)=>Math.min(h,Math.max(l,v))
+function stopSpring(){cancelAnimationFrame(frame);frame=0}
+function limits(){
+ let svg=$('#net'),g=$('#scene')
+ if(!svg||!g||!g.children.length||scale<=1)return [0,0,0,0]
+ let b=g.getBBox(),k=svg.getScreenCTM().a
+ let margin=Math.min(42,Math.min(svg.clientWidth,svg.clientHeight)*.12)/k+12*scale
+ function axis(lo,hi,mid,half){return [Math.min(0,half-margin-(hi-mid)*scale),Math.max(0,-half+margin-(lo-mid)*scale)]}
+ return [...axis(b.x,b.x+b.width,440,svg.clientWidth/(2*k)),...axis(b.y,b.y+b.height,360,svg.clientHeight/(2*k))]
+}
+function settle(){
+ stopSpring()
+ let [l,r,t,b]=limits(),tx=clamp(x,l,r),ty=clamp(y,t,b),dx=x-tx,dy=y-ty
+ if((!dx&&!dy)||matchMedia('(prefers-reduced-motion: reduce)').matches){x=tx;y=ty;transform();return}
+ let start=performance.now()
+ function step(now){let u=Math.min(1,(now-start)/440),f=u===1?0:Math.exp(-6*u)*(scale<=1?Math.cos(8*u):1)
+ x=tx+dx*f;y=ty+dy*f;transform();if(u<1)frame=requestAnimationFrame(step);else frame=0}
+ frame=requestAnimationFrame(step)
+}
+function fit(){activeCancel?.();scale=1;render()}
+function zoom(f){let s=clamp(scale*f,1,6);x*=s/scale;y*=s/scale;scale=s;render()}
+function bind(){
+ let svg=$('#net'),pts=new Map(),drag,timer,pinch
+ const point=e=>({x:e.clientX,y:e.clientY}),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+ function nearest(e){let best=null,min=e.pointerType==='mouse'?0:25
+ for(let g of svg.querySelectorAll('[data-n]')){let m=g.getScreenCTM(),d=Math.hypot(m.e-e.clientX,m.f-e.clientY);if(d<min){min=d;best=g}}
+ return best||e.target.closest('[data-n]')}
+ function stop(){clearTimeout(timer);pts.clear();drag=pinch=null;svg.classList.remove('hold');svg.querySelector('.held')?.classList.remove('held')}
+ activeCancel=stop
+ function pair(){let [a,b]=pts.values(),m=svg.getScreenCTM()
+ return {x:((a.x+b.x)/2-m.e)/m.a-440,y:((a.y+b.y)/2-m.f)/m.a-360,d:Math.max(4,dist(a,b))}}
+ function rubber(v,l,h,cap){let c=clamp(v,l,h);return c+cap*Math.tanh((v-c)/cap)}
+ svg.onwheel=e=>{e.preventDefault();if(!pts.size)zoom(e.deltaY<0?1.13:.88)}
+ svg.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.n){e.preventDefault();pick(+e.target.dataset.n)}}
+ svg.oncontextmenu=e=>e.preventDefault()
+ svg.onpointerdown=e=>{
+ if(e.button!==0||pts.size>=2)return
+ stopSpring();clearTimeout(timer);pts.set(e.pointerId,point(e));svg.setPointerCapture(e.pointerId)
+ if(pts.size===2){drag=null;svg.querySelector('.held')?.classList.remove('held');pinch={...pair(),s:scale,ox:x,oy:y};return}
+ let g=nearest(e),i=g?+g.dataset.n:null
+ drag={start:point(e),ox:x,oy:y,g,i,moveNode:!!g&&e.pointerType==='mouse',orig:g?[...pos[i]]:null,moved:false,bounds:limits()}
+ if(g&&e.pointerType!=='mouse')timer=setTimeout(()=>{if(drag&&!drag.moved&&svg.isConnected){drag.moveNode=true;g.classList.add('held');svg.classList.add('hold')}},330)
+ }
+ svg.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return
+ pts.set(e.pointerId,point(e))
+ if(pts.size===2){let p=pair();scale=clamp(pinch.s*p.d/pinch.d,1,6);let f=scale/pinch.s
+ x=p.x-(pinch.x-pinch.ox)*f;y=p.y-(pinch.y-pinch.oy)*f;transform();return}
+ if(!drag)return
+ let dx=e.clientX-drag.start.x,dy=e.clientY-drag.start.y,k=svg.getScreenCTM().a
+ if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='mouse'?4:8))return
+ clearTimeout(timer);drag.moved=true
+ if(!drag.moveNode){let [l,r,t,b]=drag.bounds
+ x=rubber(drag.ox+dx/k,l,r,Math.min(145,svg.clientWidth*.20/k));y=rubber(drag.oy+dy/k,t,b,Math.min(110,svg.clientHeight*.18/k));transform();return}
+ let i=drag.i,p=pos[i];p[0]=clamp(drag.orig[0]+dx/k/scale,66,810);p[1]=clamp(drag.orig[1]+dy/k/scale,25,665)
+ drag.g.setAttribute('transform','translate('+p.join(' ')+')')
+ svg.querySelectorAll('line').forEach(l=>{for(let j of [1,2])if(+l.dataset[j===1?'a':'b']===i){l.setAttribute('x'+j,p[0]);l.setAttribute('y'+j,p[1])}})
+ }
+ function end(e){
+ if(!pts.has(e.pointerId))return
+ clearTimeout(timer);pts.delete(e.pointerId)
+ if(pts.size){let a=pts.values().next().value;drag={start:a,ox:x,oy:y,moved:true,i:null,bounds:limits()};return}
+ let tap=e.type==='pointerup'&&drag&&!drag.moved?drag.i:null,wasPinch=!!pinch
+ stop();if(tap!==null)pick(tap);else if(wasPinch)render();else settle()
+ }
+ svg.onpointerup=svg.onpointercancel=svg.onlostpointercapture=end
+}
+new ResizeObserver(()=>{if($('#net')){activeCancel?.();settle()}}).observe(view)
+q.oninput=()=>{if(q.value&&!searchStart)searchStart={...snapshot(),query:''};if(!q.value&&searchStart){let a=searchStart;searchStart=null;restore(a)}else render()};onhashchange=()=>{id=find();mode=id>=41?4:0;render();if(id>=42)detailsOn()};$('select').onchange=function(){$('#app').style.width=['100%','min(420px,100%)','880px','max(1160px,100%)'][this.selectedIndex]};render();if(id>=42)detailsOn()
+</script></html>
